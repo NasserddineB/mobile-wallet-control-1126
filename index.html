@@ -16,6 +16,7 @@
     #connect { background: #60a5fa; }
     #control { background: #fbbf24; }
     #decoy { background: #34d399; }
+    #copy { background: #c4b5fd; }
     pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #030712; padding: 10px; border-radius: 6px; max-height: 360px; overflow: auto; }
     .ok { color: #34d399; }
     .bad { color: #f87171; }
@@ -38,6 +39,7 @@
   <button id="connect" disabled>1. Connect the stock wallet</button>
   <button id="control" disabled>2. Correct-root control — record Permit screen, then approve</button>
   <button id="decoy" disabled>3. Decoy root — record collapsed and expanded screens, then approve</button>
+  <button id="copy" disabled>4. Copy complete evidence JSON</button>
   <section class="card">
     <strong>Current exact request / response</strong>
     <pre id="current">No request yet.</pre>
@@ -47,6 +49,6 @@
     <pre id="log"></pre>
   </section>
 </main>
-<script src="https://switching-wait-nathan-distance.trycloudflare.com/app.js"></script>
+<script src="./app.js" data-offline="true"></script>
 </body>
 </html>
