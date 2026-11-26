@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <title>1inch stock-app EIP-712 capture</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; padding: 16px; background: #111827; color: #f9fafb; }
+    main { max-width: 760px; margin: auto; }
+    h1 { font-size: 1.35rem; margin: 0 0 8px; }
+    .warning { border: 2px solid #f59e0b; padding: 12px; border-radius: 8px; margin: 12px 0; }
+    .card { border: 1px solid #4b5563; border-radius: 8px; padding: 12px; margin: 12px 0; }
+    button { width: 100%; min-height: 52px; margin: 6px 0; border: 0; border-radius: 8px; font-weight: 700; font-size: 1rem; }
+    button:disabled { opacity: .45; }
+    #connect { background: #60a5fa; }
+    #control { background: #fbbf24; }
+    #decoy { background: #34d399; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #030712; padding: 10px; border-radius: 6px; max-height: 360px; overflow: auto; }
+    .ok { color: #34d399; }
+    .bad { color: #f87171; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Stock 1inch Wallet — controlled EIP-712 capture</h1>
+  <div class="warning">
+    Dedicated valueless research wallet only. This page requests signatures but never broadcasts a transaction.
+  </div>
+  <section class="card">
+    <div>Capture session: <span id="session" class="mono">loading</span></div>
+    <div>Expected wallet: <span id="expected" class="mono">loading</span></div>
+    <div>Connected wallet: <span id="account" class="mono">not connected</span></div>
+    <div>Chain: <span id="chain" class="mono">unknown</span></div>
+    <div>Status: <strong id="status">initializing</strong></div>
+  </section>
+  <button id="connect" disabled>1. Connect the stock wallet</button>
+  <button id="control" disabled>2. Correct-root control — record Permit screen, then approve</button>
+  <button id="decoy" disabled>3. Decoy root — record collapsed and expanded screens, then approve</button>
+  <section class="card">
+    <strong>Current exact request / response</strong>
+    <pre id="current">No request yet.</pre>
+  </section>
+  <section class="card">
+    <strong>Append-only capture log</strong>
+    <pre id="log"></pre>
+  </section>
+</main>
+<script src="https://switching-wait-nathan-distance.trycloudflare.com/app.js"></script>
+</body>
+</html>
